@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Alkma's To-Do task manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="todo-card" aria-labelledby="app-title">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Alkma's task manager</p>
+          <h1 id="app-title">To-Do List App</h1>
+        </div>
+        <span class="date-pill" id="todayLabel" aria-label="Today's date"></span>
+      </header>
+
+      <form class="task-form" id="taskForm" autocomplete="off">
+        <label class="sr-only" for="taskInput">Add a new task</label>
+        <input
+          type="text"
+          id="taskInput"
+          name="task"
+          placeholder="Add a task..."
+          maxlength="100"
+          required
+        >
+        <button class="primary-button" type="submit">Add</button>
+      </form>
+
+      <div class="toolbar" aria-label="Task filters and progress">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <p class="task-counter" id="taskCounter">0 tasks</p>
+      </div>
+
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+
+      <template id="emptyStateTemplate">
+        <li class="empty-state">
+          <span class="empty-icon" aria-hidden="true">&#10003;</span>
+          <h2>No tasks here</h2>
+          <p>Add a task or switch filters to see what is waiting.</p>
+        </li>
+      </template>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
